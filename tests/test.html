@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unpick tests</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+         max-width: 46rem; margin: 3rem auto; padding: 0 1.5rem; }
+  h1 { font-size: 1.25rem; }
+  li { list-style: none; margin: .3rem 0; }
+  .pass::before { content: "ok   "; color: #2e7d32; }
+  .fail::before { content: "FAIL "; color: #c62828; }
+  .fail { color: #c62828; }
+  .why { display: block; margin-left: 2.6rem; opacity: .75; }
+  #summary { margin-top: 1.5rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Unpick tests</h1>
+<p>Open this file directly. No server, no network. The same tests run in the
+workflow through <code>tests/run.js</code>, so this page and that cannot
+disagree about what passed.</p>
+<ul id="results"></ul>
+<p id="summary">running...</p>
+
+<script src="../js/cipher.js"></script>
+<script src="../js/attacks.js"></script>
+<script src="tests.js"></script>
+<script src="browser.js"></script>
+</body>
+</html>

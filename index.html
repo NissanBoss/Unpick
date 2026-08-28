@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Unpick</title>
+<link rel="stylesheet" href="css/unpick.css">
+</head>
+<body>
+
+<header>
+  <h1>Unpick</h1>
+  <p class="lead">Build a cipher. Watch it come apart.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>1. Something to hide</h2>
+  <textarea id="plain" rows="4" spellcheck="false">We attack at dawn and not before, whatever the weather does. Tell nobody, and burn this once you have read it. The quick brown fox jumps over the lazy dog.</textarea>
+  <p class="hint">Ordinary writing works best. Most of what gives a cipher away is the shape of the language underneath it.</p>
+</section>
+
+<section>
+  <h2>2. Your cipher</h2>
+  <p class="hint">Tick the parts you want and drag the order about. They run top to bottom.</p>
+  <ol id="recipe" class="recipe"></ol>
+  <p class="hint">Block size
+    <select id="blockSize">
+      <option>8</option>
+      <option selected>16</option>
+      <option>32</option>
+    </select>
+  </p>
+</section>
+
+<section>
+  <h2>3. What comes out</h2>
+  <p class="out" id="cipherText"></p>
+  <p class="hint" id="roundTrip"></p>
+</section>
+
+<section>
+  <h2>4. What it gives away</h2>
+  <div id="findings"></div>
+</section>
+
+<section>
+  <h2>5. The picture test</h2>
+  <p class="hint">
+    The oldest demonstration there is. On the left is a picture. On the right
+    are its pixels put through your cipher. If you can still make out what it
+    was, your cipher is drawing it for anyone who looks.
+  </p>
+  <div class="pictures">
+    <figure><canvas id="before" width="220" height="220"></canvas><figcaption>before</figcaption></figure>
+    <figure><canvas id="after" width="220" height="220"></canvas><figcaption>after</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>So what would work</h2>
+  <p>
+    Nothing you can build here. That is not a limit of this page, it is the
+    point of it. Every part above is a real idea that real ciphers use, and
+    every one of them falls to an attack that is older than any of us.
+  </p>
+  <p>
+    A cipher that holds up is one that thousands of people have spent years
+    failing to break. AES and ChaCha20 are those. Your browser already has
+    them, they cost nothing to use, and the gap between them and anything
+    stacked together on this page is not a gap you can close by being clever.
+  </p>
+  <p class="hint">
+    Build a cipher to learn how they fail. Use one somebody else has failed
+    to break for anything real.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <p class="hint">
+    Runs entirely in this page. No network, no dependencies, nothing stored.
+    <a href="tests/test.html">Tests</a>
+  </p>
+</footer>
+
+<script src="js/cipher.js"></script>
+<script src="js/attacks.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Windows turns line feeds into carriage returns on checkout, which makes
+# every file look modified to anybody working on another system.
+*.js   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf

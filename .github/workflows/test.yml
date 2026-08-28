@@ -1,0 +1,23 @@
+name: Test
+
+# There is nothing to install and nothing to build. The runner already has
+# a node, and the tests are the same file the page in the browser runs, so
+# a green tick here means the thing people open actually works.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Which node
+        run: node --version
+
+      - name: Tests
+        run: node tests/run.js
